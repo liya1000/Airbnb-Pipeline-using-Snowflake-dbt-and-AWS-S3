@@ -1,6 +1,7 @@
 # Airbnb Pipeline using Snowflake, dbt, and AWS S3
 
-This project implements an end-to-end data pipeline for Airbnb-style listing and booking data using modern cloud data engineering tools. It ingests raw data from Amazon S3, stages it in Snowflake, transforms it with dbt, and produces analytics-ready datasets for reporting and downstream analysis.
+This project implements an end-to-end data pipeline for Airbnb-style listing and booking data.
+It ingests raw data from Amazon S3, stages it in Snowflake, transforms it with dbt, and produces analytics-ready datasets for reporting and downstream analysis.
 
 ## Overview
 
@@ -9,9 +10,13 @@ The goal of this repository is to demonstrate how to build a scalable and mainta
 - AWS S3 for raw data storage
 - Snowflake for cloud data warehousing
 - dbt for transformation, testing, and modeling
-- SQL for business logic and analytics
-- CI/CD-friendly project structure for reproducible development
-
+  - incremental models
+  - SCD Type 2 snapshots
+  - custom macros
+  - Testing and documentation
+- Git for version control
+- Python
+  
 ## Architecture
 
 The pipeline typically follows this flow:
@@ -33,14 +38,6 @@ AWS S3 --> Snowflake Staging --> dbt Models --> Analytics Tables / Reporting
 - Repeatable setup for local or cloud-based development
 - Clear separation between raw, staging, and curated data models
 
-## Tech Stack
-
-- Python
-- SQL
-- dbt
-- Snowflake
-- Amazon S3
-- Git / GitHub
 
 ## Repository Structure
 
@@ -60,7 +57,6 @@ AWS S3 --> Snowflake Staging --> dbt Models --> Analytics Tables / Reporting
 └── requirements.txt
 ```
 
-> Note: The exact structure may vary depending on your project setup and deployment workflow.
 
 ## Prerequisites
 

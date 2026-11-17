@@ -1,6 +1,6 @@
 # Airbnb Pipeline using Snowflake, dbt, and AWS S3
 
-This project implements an end-to-end data pipeline for Airbnb-style listing and booking data.
+This project implements an end-to-end data pipeline for Airbnb listing and booking data.
 It ingests raw data from Amazon S3, stages it in Snowflake, transforms it with dbt, and produces analytics-ready datasets for reporting and downstream analysis.
 
 ## Overview

@@ -33,10 +33,12 @@ The solution combines:
 
 The pipeline typically follows this flow:
 
-1. Raw source files are uploaded to Amazon S3.
-2. Snowflake external or staged data loads the files into landing tables.
-3. dbt models clean, validate, and transform the raw data across curated Medallion layers (**Bronze**, **Silver**, and **Gold**), using **ephemeral models** for lightweight intermediate transformations and building a denormalized **One Big Table (OBT)** in the Gold layer.
-4. **Fact and Dimension tables (Star Schema)** are then created alongside the OBT for normalized reporting, analytics, and downstream dashboards.
+1. Raw source CSV files (`bookings.csv`, `hosts.csv`, `listings.csv`) are uploaded to **Amazon S3**.
+2. A **Snowflake External Stage** (`snowstage`) connects to S3 and loads the raw files into Snowflake landing tables (`BOOKINGS`, `HOSTS`, `LISTINGS`).
+3. **dbt models** read from the raw landing tables and transform the data across curated Medallion layers:
+   - **Bronze:** Ingests and standardizes raw source tables (`BOOKINGS`, `HOSTS`, `LISTINGS`) into dbt models.
+   - **Silver:** Cleans, validates, and enriches data using **incremental models**, **SCD Type 2 snapshots**, and **ephemeral models** for lightweight intermediate transformations.
+   - **Gold:** Produces a denormalized **One Big Table (OBT)** alongside **Fact and Dimension tables (Star Schema)** for reporting, analytics, and downstream dashboards.
 
 ```text
 AWS S3 --> Snowflake Landing --> dbt (Bronze -> Silver [Ephemeral] -> Gold [OBT & Star Schema]) --> Analytics & Dashboards

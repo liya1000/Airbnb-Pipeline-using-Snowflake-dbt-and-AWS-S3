@@ -1,22 +1,31 @@
 # Airbnb Pipeline using Snowflake, dbt, and AWS S3
 
-The goal of this project is to transform raw Airbnb listing, booking, and host data into a clean, tested, and analytics-ready dimensional model capable of answering real-world business questions around occupancy, revenue, and pricing trends.
+An end-to-end data pipeline project transforming raw Airbnb data into an analytics-ready dimensional model using AWS S3, Snowflake, and dbt.
 
-This project implements an end-to-end data pipeline for Airbnb listing and booking data.
-It ingests raw data from Amazon S3, stages it in Snowflake, transforms it with dbt, and produces analytics-ready datasets for reporting and downstream analysis.
+## Key Features
+
+- **Decoupled Cloud Ingestion:** Automated data landing from AWS S3 to Snowflake.
+- **Warehouse Storage Optimization:** Uses ephemeral models for intermediate transformation logic.
+- **Historical Accuracy:** Tracks changes via dbt Snapshots (SCD Type 2).
+- **Scalable Processing:** Utilizes dbt Incremental Models for high-volume data.
+- **Flexible BI Consumption:** Features a Gold layer with a Star Schema and One Big Table (OBT).
 
 
 ## Overview
 
-The goal of this repository is to demonstrate how to build a scalable and maintainable data pipeline in the cloud. The solution combines:
+The solution combines:
+
+The solution combines:
 
 - AWS S3 for raw data storage
 - Snowflake for cloud data warehousing
 - dbt for transformation, testing, and modeling
   - incremental models
+  - ephemeral models
   - SCD Type 2 snapshots
+  - star schema & One Big Table (OBT) data modeling
   - custom macros
-  - Testing and documentation
+  - testing and documentation
 - Git for version control
 - Python
   
@@ -26,21 +35,12 @@ The pipeline typically follows this flow:
 
 1. Raw source files are uploaded to Amazon S3.
 2. Snowflake external or staged data loads the files into landing tables.
-3. dbt models clean, validate, and transform the raw data into curated layers.
-4. Final models are used for reporting, analytics, and downstream dashboards.
+3. dbt models clean, validate, and transform the raw data across curated Medallion layers (**Bronze**, **Silver**, and **Gold**), using **ephemeral models** for lightweight intermediate transformations and building a denormalized **One Big Table (OBT)** in the Gold layer.
+4. **Fact and Dimension tables (Star Schema)** are then created alongside the OBT for normalized reporting, analytics, and downstream dashboards.
 
 ```text
-AWS S3 --> Snowflake Staging --> dbt Models --> Analytics Tables / Reporting
+AWS S3 --> Snowflake Landing --> dbt (Bronze -> Silver [Ephemeral] -> Gold [OBT & Star Schema]) --> Analytics & Dashboards
 ```
-
-## Key Features
-
-- Cloud-native data ingestion using S3 and Snowflake
-- Modular dbt transformation layer
-- Data quality checks and testing with dbt
-- Repeatable setup for local or cloud-based development
-- Clear separation between raw, staging, and curated data models
-
 
 ## Repository Structure
 
@@ -59,17 +59,6 @@ AWS S3 --> Snowflake Staging --> dbt Models --> Analytics Tables / Reporting
 ├── .gitignore
 └── requirements.txt
 ```
-
-
-## Prerequisites
-
-Before running this project, make sure you have:
-
-- An AWS account with access to S3
-- A Snowflake account and warehouse configured
-- dbt installed locally
-- Python 3.x
-- Access to Git and GitHub
 
 ## Setup
 
@@ -105,16 +94,12 @@ Before running this project, make sure you have:
    ```bash
    dbt test
    ```
-
-These entities are typically transformed into a star schema for reporting and analysis.
-
 ## Use Cases
 
 This pipeline can support:
 
 - Occupancy and revenue analysis
 - Listing performance reporting
-- Geographic and market comparison
 - Host behavior analysis
 - Forecasting and trend monitoring
 

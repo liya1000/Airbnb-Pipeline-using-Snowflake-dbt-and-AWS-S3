@@ -1,7 +1,10 @@
 # Airbnb Pipeline using Snowflake, dbt, and AWS S3
 
+The goal of this project is to transform raw Airbnb listing, booking, and host data into a clean, tested, and analytics-ready dimensional model capable of answering real-world business questions around occupancy, revenue, and pricing trends.
+
 This project implements an end-to-end data pipeline for Airbnb listing and booking data.
 It ingests raw data from Amazon S3, stages it in Snowflake, transforms it with dbt, and produces analytics-ready datasets for reporting and downstream analysis.
+
 
 ## Overview
 
@@ -103,18 +106,7 @@ Before running this project, make sure you have:
    dbt test
    ```
 
-## Data Model
-
-This project is designed around common Airbnb-style entities such as:
-
-- Listings
-- Hosts
-- Reviews
-- Bookings / reservations
-- Calendar availability
-- Neighborhood and location metadata
-
-These entities are typically transformed into a star or dimensional schema for reporting and analysis.
+These entities are typically transformed into a star schema for reporting and analysis.
 
 ## Use Cases
 
@@ -126,27 +118,4 @@ This pipeline can support:
 - Host behavior analysis
 - Forecasting and trend monitoring
 
-## Best Practices
 
-- Keep raw, staging, and marts logically separated
-- Apply dbt tests for data quality
-- Document model purpose and assumptions
-- Version control all SQL and configuration changes
-- Use dedicated roles and least-privilege access in Snowflake and AWS
-
-## License
-
-This project does not include an explicit license in the repository yet. If you plan to share or distribute it publicly, consider adding an appropriate open-source license such as MIT or Apache 2.0.
-
-## Contributing
-
-Contributions are welcome. To contribute:
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Open a pull request with a clear summary of the update
-
-## Contact
-
-For questions or collaboration, contact the repository maintainer or open an issue in the GitHub repository.

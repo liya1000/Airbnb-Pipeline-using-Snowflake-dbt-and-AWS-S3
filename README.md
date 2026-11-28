@@ -15,8 +15,6 @@ An end-to-end data pipeline project transforming raw Airbnb data into an analyti
 
 The solution combines:
 
-The solution combines:
-
 - AWS S3 for raw data storage
 - Snowflake for cloud data warehousing
 - dbt for transformation, testing, and modeling
